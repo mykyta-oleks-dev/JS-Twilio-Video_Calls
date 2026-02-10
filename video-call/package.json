@@ -8,8 +8,10 @@
 		"deploy": "twilio-run deploy"
 	},
 	"dependencies": {
+		"@twilio/runtime-handler": "2.0.3",
+		"axios": "^1.13.5",
 		"twilio": "5.0.3",
-		"@twilio/runtime-handler": "2.0.3"
+		"twilio-video": "^2.34.0"
 	},
 	"devDependencies": {
 		"twilio-run": "^5.0.0"
