@@ -24,5 +24,14 @@ exports.handler = (context, event, callback) => {
 	const videoGrant = new AccessToken.VideoGrant({ room });
 	accessToken.addGrant(videoGrant);
 
-	callback(null, { token: accessToken.toJwt() });
+	const response = new Twilio.Response();
+	const headers = {
+		'Access-Control-Allow-Origin': '*',
+		'Access-Control-Allow-Methods': 'GET,POST',
+		'Access-Control-Allow-Headers': 'Content-Type',
+	};
+	response.setHeaders(headers);
+	response.setBody(accessToken.toJwt());
+
+	callback(null, response);
 };

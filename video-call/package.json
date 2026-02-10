@@ -5,7 +5,10 @@
 	"scripts": {
 		"test": "echo \"Error: no test specified\" && exit 1",
 		"start": "twilio-run",
-		"deploy": "twilio-run deploy"
+		"deploy": "twilio-run deploy",
+		"clean:windows": "(rmdir /s /q assets && mkdir assets) || mkdir assets",
+		"clean:linux-mac": "rm -rf assets/**/*",
+		"clean": "npm run clean:windows || npm run clean:linux-mac"
 	},
 	"dependencies": {
 		"@twilio/runtime-handler": "2.0.3",
